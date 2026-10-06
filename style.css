@@ -203,7 +203,7 @@ body:has(a:hover) .cursor-follower { width: 56px; height: 56px; opacity: .5; }
 /* ── HERO ───────────────────────────────────────────────── */
 .hero {
   position: relative; min-height: 100vh;
-  display: flex; align-items: center;
+  display: flex; align-items: center; gap: 32px;
   padding: calc(var(--nav-h) + 60px) 60px 80px;
   overflow: hidden;
 }
@@ -331,10 +331,9 @@ body:has(a:hover) .cursor-follower { width: 56px; height: 56px; opacity: .5; }
 /* ── HERO RIGHT ─────────────────────────────────────────── */
 .hero-right {
   position: relative; z-index: 2;
-  flex: 0 0 560px;
+  flex: 0 0 320px;
   display: flex; align-items: center; justify-content: center;
   animation: fadeSlideUp .9s 1s both;
-  padding: 40px 80px;     /* room for the floating cards on each side */
 }
 
 /* Orbs */
@@ -392,9 +391,17 @@ body:has(a:hover) .cursor-follower { width: 56px; height: 56px; opacity: .5; }
   will-change: transform;
 }
 
-/* Floating cards */
+/* Floating cards — own column, no overlap */
+.hero-badges-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 2;
+  position: relative;
+  animation: fadeSlideUp .9s 1.1s both;
+}
+
 .float-card {
-  position: absolute;
   background: rgba(17,17,22,.9);
   border: 1px solid var(--border2);
   border-radius: 12px;
@@ -403,29 +410,15 @@ body:has(a:hover) .cursor-follower { width: 56px; height: 56px; opacity: .5; }
   backdrop-filter: blur(10px);
   white-space: nowrap;
   box-shadow: 0 8px 32px rgba(0,0,0,.4);
-}
-.float-card span { font-size: 1.25rem; flex-shrink:0; }
-.float-card div { display: flex; flex-direction: column; gap: 2px; }
-.float-card strong { font-size: .875rem; font-weight: 700; color: var(--text); }
-.float-card small  { font-size: .7rem; color: var(--text2); }
-
-.float-card-1 {
-  /* 42 Abu Dhabi — top left */
-  top: -10px; left: -140px;
   animation: floatY 4s ease-in-out infinite;
 }
-.float-card-2 {
-  /* Stanford — top right */
-  top: -10px; right: -150px;
-  animation: floatY 4.5s ease-in-out infinite reverse;
-  animation-delay: -1.5s;
-}
-.float-card-3 {
-  /* Publication — bottom center-right */
-  bottom: -10px; right: -130px;
-  animation: floatY 5s ease-in-out infinite;
-  animation-delay: -2.5s;
-}
+.float-card:nth-child(2) { animation-duration: 4.5s; animation-delay: -1.5s; }
+.float-card:nth-child(3) { animation-duration: 5s;   animation-delay: -3s; }
+
+.float-card span   { font-size: 1.25rem; flex-shrink: 0; }
+.float-card div    { display: flex; flex-direction: column; gap: 2px; }
+.float-card strong { font-size: .875rem; font-weight: 700; color: var(--text); }
+.float-card small  { font-size: .7rem; color: var(--text2); }
 @keyframes floatY {
   0%,100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
@@ -975,12 +968,12 @@ body:has(a:hover) .cursor-follower { width: 56px; height: 56px; opacity: .5; }
 
 /* ── RESPONSIVE ─────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .hero { flex-direction: column; padding: calc(var(--nav-h) + 48px) 32px 80px; text-align: center; align-items: center; }
-  .hero-content { max-width: 100%; }
-  .hero-desc, .hero-sub { max-width: 100%; }
+  .hero { flex-wrap: wrap; padding: calc(var(--nav-h) + 48px) 32px 80px; }
+  .hero-content { max-width: 100%; flex: 1 1 100%; }
+  .hero-desc { max-width: 100%; }
   .hero-actions, .hero-stats { justify-content: center; }
-  .hero-right { margin-top: 60px; }
-  .float-card-1 { display: none; }
+  .hero-right { order: 2; }
+  .hero-badges-col { order: 3; flex-direction: row; flex-wrap: wrap; justify-content: center; }
   .featured-project { grid-template-columns: 1fr; }
   .fp-visual { position: static; }
   .projects-grid { grid-template-columns: 1fr 1fr; }
