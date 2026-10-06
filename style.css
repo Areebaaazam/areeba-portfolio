@@ -376,7 +376,7 @@ body:has(a:hover) .cursor-follower { width: 56px; height: 56px; opacity: .5; }
   position: relative; z-index: 2;
 }
 
-/* Orbiting tags */
+/* Orbiting tags — positioned via JS */
 .orbit-tag {
   position: absolute;
   top: 50%; left: 50%;
@@ -386,23 +386,9 @@ body:has(a:hover) .cursor-follower { width: 56px; height: 56px; opacity: .5; }
   color: var(--accent2);
   padding: 4px 10px; border-radius: 20px;
   white-space: nowrap;
-  transform-origin: 0 0;
-  animation: orbitTag 12s linear infinite;
-  --r: 155px;
-}
-.orbit-tag:nth-child(3)  { animation-delay: 0s; }
-.orbit-tag:nth-child(4)  { animation-delay: -2.4s; }
-.orbit-tag:nth-child(5)  { animation-delay: -4.8s; }
-.orbit-tag:nth-child(6)  { animation-delay: -7.2s; }
-.orbit-tag:nth-child(7)  { animation-delay: -9.6s; }
-
-@keyframes orbitTag {
-  from {
-    transform: rotate(var(--angle)) translateX(var(--r)) rotate(calc(-1 * var(--angle)));
-  }
-  to {
-    transform: rotate(calc(var(--angle) + 360deg)) translateX(var(--r)) rotate(calc(-1 * (var(--angle) + 360deg)));
-  }
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform;
 }
 
 /* Floating cards */

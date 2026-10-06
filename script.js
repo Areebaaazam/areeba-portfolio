@@ -21,6 +21,7 @@ function initAll() {
   initCursor();
   initNav();
   initHeroCanvas();
+  initOrbitTags();
   initTerminal();
   initCounters();
   initReveal();
@@ -170,6 +171,38 @@ function initHeroCanvas() {
     requestAnimationFrame(loop);
   }
   loop();
+}
+
+/* ── Orbit Tags ─────────────────────────────────────────── */
+function initOrbitTags() {
+  const ring = document.querySelector('.profile-ring');
+  const tags = document.querySelectorAll('.orbit-tag');
+  if (!ring || !tags.length) return;
+
+  const RADIUS = 155;           // px from center
+  const SPEED  = 0.0004;        // radians per ms
+  const count  = tags.length;
+  let   start  = null;
+
+  // evenly space tags around the circle
+  const offsets = Array.from(tags).map((_, i) => (i / count) * Math.PI * 2);
+
+  function frame(ts) {
+    if (!start) start = ts;
+    const angle = (ts - start) * SPEED;
+
+    tags.forEach((tag, i) => {
+      const a = angle + offsets[i];
+      const x = Math.cos(a) * RADIUS;   // px relative to center
+      const y = Math.sin(a) * RADIUS;
+      // top/left are 50%/50% (center of ring); translate moves from there
+      tag.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+    });
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
 }
 
 /* ── Terminal Typewriter ────────────────────────────────── */
