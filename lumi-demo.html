@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumi — Your AI Wellness Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #f3e5f5 50%, #fff3e0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1), 0 0 0 1px rgba(255,255,255,0.5);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 600px;
+        }
+        .sidebar {
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon { font-size: 28px; }
+        .status-card {
+            background: rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .status-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; margin-bottom: 8px; }
+        .status-value {
+            font-size: 18px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        .status-working { background: #4ade80; color: #064e3b; }
+        .status-break { background: #fbbf24; color: #78350f; }
+        .status-away { background: #9ca3af; color: #1f2937; }
+        .timer-display {
+            background: rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .timer-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; margin-bottom: 12px; }
+        .timer-big {
+            font-size: 42px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -1px;
+        }
+        .timer-sub { font-size: 13px; opacity: 0.7; margin-top: 4px; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .stat-box {
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 14px 8px;
+            text-align: center;
+        }
+        .stat-number { font-size: 22px; font-weight: 700; }
+        .stat-label { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+        .break-btn {
+            background: white;
+            color: #764ba2;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: auto;
+        }
+        .break-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        .break-btn:active { transform: translateY(0); }
+        .main-panel {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .chat-header {
+            padding: 24px 28px;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chat-header-avatar {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px;
+        }
+        .chat-header-info h3 { font-size: 17px; font-weight: 600; color: #1f2937; }
+        .chat-header-info p { font-size: 13px; color: #6b7280; }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .message {
+            max-width: 75%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.6;
+            animation: messageIn 0.3s ease;
+        }
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message-lumi {
+            align-self: flex-start;
+            background: linear-gradient(135deg, #f3e8ff, #e0e7ff);
+            color: #4c1d95;
+            border-bottom-left-radius: 4px;
+        }
+        .message-user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        .suggested-action {
+            margin-top: 8px;
+            padding: 8px 14px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #5b21b6;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: #f3e8ff;
+            padding: 18px 20px;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+        }
+        .typing-indicator.active { display: flex; gap: 4px; }
+        .typing-dot {
+            width: 8px; height: 8px;
+            background: #a78bfa;
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-6px); }
+        }
+        .chat-input-area {
+            padding: 20px 28px 28px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            display: flex;
+            gap: 12px;
+        }
+        .chat-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .chat-input:focus { border-color: #667eea; }
+        .send-btn {
+            width: 48px; height: 48px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .send-btn:hover { transform: scale(1.05); }
+        .send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .reminder-popup {
+            position: fixed;
+            top: 20px; right: 20px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-left: 4px solid #f59e0b;
+            max-width: 320px;
+            transform: translateX(400px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+        }
+        .reminder-popup.show { transform: translateX(0); }
+        .reminder-popup h4 { font-size: 15px; color: #1f2937; margin-bottom: 6px; }
+        .reminder-popup p { font-size: 13px; color: #6b7280; margin-bottom: 14px; }
+        .reminder-actions { display: flex; gap: 8px; }
+        .reminder-actions button {
+            flex: 1;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-take { background: #f59e0b; color: white; }
+        .btn-snooze { background: #f3f4f6; color: #4b5563; }
+        .garden-section {
+            margin-top: 16px;
+            text-align: center;
+        }
+        .garden-plant { font-size: 48px; transition: transform 0.5s; }
+        .garden-plant.grow { transform: scale(1.2); }
+        .garden-label { font-size: 11px; opacity: 0.7; margin-top: 4px; }
+        @media (max-width: 768px) {
+            .app-container { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="reminder-popup" id="reminderPopup">
+        <h4>⏰ Time for a break!</h4>
+        <p>You've been focused for 50 minutes. Your brain needs rest to stay sharp.</p>
+        <div class="reminder-actions">
+            <button class="btn-take" onclick="takeBreak()">Take Break</button>
+            <button class="btn-snooze" onclick="snoozeReminder()">Snooze 10m</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <div class="logo"><span class="logo-icon">🌿</span> Lumi</div>
+            
+            <div class="status-card">
+                <div class="status-label">Current Status</div>
+                <div class="status-value status-working" id="statusBadge">Working</div>
+            </div>
+            
+            <div class="timer-display">
+                <div class="timer-label">Focus Time</div>
+                <div class="timer-big" id="timerDisplay">00:00:00</div>
+                <div class="timer-sub" id="todayTotal">Today: 0h 0m</div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number" id="breakCount">0</div>
+                    <div class="stat-label">Breaks</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number" id="streakCount">🔥0</div>
+                    <div class="stat-label">Streak</div>
+                </div>
+            </div>
+            
+            <div class="garden-section">
+                <div class="garden-plant" id="gardenPlant">🌱</div>
+                <div class="garden-label">Your wellness garden</div>
+            </div>
+            
+            <button class="break-btn" onclick="takeBreak()">☕ Take a Break</button>
+        </div>
+        
+        <div class="main-panel">
+            <div class="chat-header">
+                <div class="chat-header-avatar">🤖</div>
+                <div class="chat-header-info">
+                    <h3>Lumi</h3>
+                    <p>Your AI wellness companion</p>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message message-lumi">
+                    Hey there! I'm Lumi, your wellness companion. I'll keep track of your focus time and check in with you. Let's have a productive, healthy day! ✨
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+                <div class="typing-dot"></div>
+            </div>
+            
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Say something to Lumi..." onkeypress="if(event.key==='Enter')sendMessage()">
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:5001/chat';
+        const HEALTH_URL = 'http://127.0.0.1:5001/health';
+        
+        let focusTimeMs = 0;
+        let isWorking = true;
+        let isOnBreak = false;
+        let breakCount = 0;
+        let streak = 0;
+        let reminderShown = false;
+        let timerInterval;
+        let gardenStage = 0;
+        const gardenPlants = ['🌱', '🌿', '🪴', '🌻', '🌳'];
+        
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                if (isWorking && !isOnBreak) {
+                    focusTimeMs += 1000;
+                    updateTimerDisplay();
+                    checkBreakReminder();
+                }
+            }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            const totalSeconds = Math.floor(focusTimeMs / 1000);
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+            document.getElementById('todayTotal').textContent = 
+                `Today: ${hours}h ${minutes}m`;
+        }
+        
+        function checkBreakReminder() {
+            const minutes = focusTimeMs / 60000;
+            if (minutes >= 1 && !reminderShown && !isOnBreak) {
+                showReminder();
+            }
+        }
+        
+        function showReminder() {
+            reminderShown = true;
+            document.getElementById('reminderPopup').classList.add('show');
+        }
+        
+        function hideReminder() {
+            document.getElementById('reminderPopup').classList.remove('show');
+        }
+        
+        function snoozeReminder() {
+            hideReminder();
+            setTimeout(() => { reminderShown = false; }, 600000);
+        }
+        
+        function takeBreak() {
+            isOnBreak = true;
+            isWorking = false;
+            hideReminder();
+            breakCount++;
+            document.getElementById('breakCount').textContent = breakCount;
+            document.getElementById('statusBadge').textContent = 'On Break';
+            document.getElementById('statusBadge').className = 'status-value status-break';
+            
+            if (gardenStage < gardenPlants.length - 1) {
+                gardenStage++;
+                const plant = document.getElementById('gardenPlant');
+                plant.textContent = gardenPlants[gardenStage];
+                plant.classList.add('grow');
+                setTimeout(() => plant.classList.remove('grow'), 500);
+            }
+            
+            addMessage("lumi", "Great choice! Taking breaks makes you more productive in the long run. Enjoy your rest! ☕🌿");
+            
+            setTimeout(() => {
+                isOnBreak = false;
+                isWorking = true;
+                reminderShown = false;
+                document.getElementById('statusBadge').textContent = 'Working';
+                document.getElementById('statusBadge').className = 'status-value status-working';
+                addMessage("lumi", "Welcome back! Ready to tackle the next session? 💪");
+            }, 300000);
+        }
+        
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+            
+            input.value = '';
+            addMessage("user", msg);
+            showTyping(true);
+            
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: msg,
+                        todayFocusMs: focusTimeMs,
+                        status: isOnBreak ? 'break' : (isWorking ? 'working' : 'away'),
+                        breakDue: focusTimeMs > 3000000 && !isOnBreak,
+                        breaks: Array(breakCount).fill({start: Date.now()})
+                    })
+                });
+                
+                const data = await response.json();
+                showTyping(false);
+                
+                let fullReply = data.reply;
+                if (data.suggestedAction && data.suggestedAction !== 'none') {
+                    const actions = {
+                        'take_break': '⏰ Suggested: Take a break',
+                        'breathing_exercise': '🧘 Suggested: Breathing exercise',
+                        'stretch': '🤸 Suggested: Quick stretch'
+                    };
+                    fullReply += `<div class="suggested-action">${actions[data.suggestedAction] || data.suggestedAction}</div>`;
+                }
+                addMessage("lumi", fullReply);
+                
+            } catch (err) {
+                showTyping(false);
+                addMessage("lumi", "I'm having trouble connecting right now, but I'm still here for you! 💙");
+                console.error(err);
+            }
+        }
+        
+        function addMessage(sender, text) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `message message-${sender}`;
+            div.innerHTML = text;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function showTyping(show) {
+            document.getElementById('typingIndicator').classList.toggle('active', show);
+        }
+        
+        startTimer();
+        
+        fetch(HEALTH_URL).then(r => r.json()).then(d => {
+            console.log('Lumi backend:', d.status);
+        }).catch(() => {
+            addMessage("lumi", "⚠️ I can't reach my brain right now. Make sure the Flask server is running on port 5001!");
+        });
+    </script>
+</body>
+</html>

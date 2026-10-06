@@ -22,7 +22,7 @@ function initAll() {
   initNav();
   initHeroCanvas();
   initOrbitTags();
-  initTerminal();
+  initDemoTabs();
   initCounters();
   initReveal();
   initCardGlow();
@@ -205,78 +205,19 @@ function initOrbitTags() {
   requestAnimationFrame(frame);
 }
 
-/* ── Terminal Typewriter ────────────────────────────────── */
-function initTerminal() {
-  const cmdEl = document.getElementById('t-cmd');
-  const outEl = document.getElementById('t-output');
-  if (!cmdEl || !outEl) return;
-
-  const sequence = [
-    {
-      cmd: 'trustlens analyze "You won $1,000,000!"',
-      delay: 800,
-      output: [
-        { html: '<span class="t-key">risk_level</span>: <span class="t-warn">⚠ HIGH (0.94)</span>', d: 200 },
-        { html: '<span class="t-key">flags</span>: <span class="t-val">["urgency", "prize_claim", "no_sender"]</span>', d: 300 },
-        { html: '<span class="t-key">red_flags</span>: <span class="t-val">3 detected</span>', d: 400 },
-        { html: '<span class="t-key">action</span>: <span class="t-info">DO NOT click any links</span>', d: 500 },
-        { html: '<span class="t-key">evidence</span>: <span class="t-val">"Lottery scam pattern match 94%"</span>', d: 600 },
-        { html: '<span class="t-key">roast</span>: <span class="t-warn">"Sir, even spam filters pity you."</span> 🔥', d: 800 },
-        { html: '<span class="t-info">✓ Analysis complete — stay safe!</span>', d: 1000 },
-      ]
-    }
-  ];
-
-  let charIndex = 0;
-  const cmd = sequence[0].cmd;
-  const cursor = document.querySelector('.t-cursor');
-
-  function typeCmd() {
-    if (charIndex < cmd.length) {
-      cmdEl.textContent += cmd[charIndex++];
-      setTimeout(typeCmd, 45 + Math.random() * 30);
-    } else {
-      cursor.style.display = 'none';
-      setTimeout(showOutput, 400);
-    }
-  }
-
-  function showOutput() {
-    sequence[0].output.forEach((line, i) => {
-      setTimeout(() => {
-        const div = document.createElement('div');
-        div.innerHTML = line.html;
-        div.style.opacity = '0';
-        div.style.transform = 'translateX(-8px)';
-        div.style.transition = 'opacity .3s, transform .3s';
-        outEl.appendChild(div);
-        requestAnimationFrame(() => {
-          div.style.opacity = '1';
-          div.style.transform = 'none';
-        });
-      }, line.d);
+/* ── Demo Tabs (Lumi) ───────────────────────────────────── */
+function initDemoTabs() {
+  document.querySelectorAll('.demo-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const wrap = tab.closest('.demo-tabs-wrap');
+      wrap.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const target = tab.dataset.tab;
+      wrap.querySelectorAll('.demo-tab-content').forEach(c => {
+        c.classList.toggle('hidden', c.id !== 'lumi-' + target);
+      });
     });
-
-    // restart after 6s
-    setTimeout(() => {
-      cmdEl.textContent = '';
-      outEl.innerHTML = '';
-      cursor.style.display = 'inline';
-      charIndex = 0;
-      typeCmd();
-    }, 7000);
-  }
-
-  // start when terminal is visible
-  const obs = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) {
-      setTimeout(typeCmd, 600);
-      obs.disconnect();
-    }
-  }, { threshold: .3 });
-
-  const terminal = document.querySelector('.terminal');
-  if (terminal) obs.observe(terminal);
+  });
 }
 
 /* ── Counter Animation ──────────────────────────────────── */

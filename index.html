@@ -197,7 +197,7 @@
         <p class="section-desc">Each one started with a real problem. Here's the problem, the build, and what I learned.</p>
       </div>
 
-      <!-- Featured project -->
+      <!-- ── PROJECT 01: TrustLens ── -->
       <div class="featured-project reveal-up">
         <div class="fp-left">
           <div class="fp-number">01</div>
@@ -209,7 +209,6 @@
           <h3 class="fp-title">TrustLens</h3>
           <p class="fp-sub">AI-Powered Scam Message Analyzer</p>
           <p class="fp-desc">Built at the Khalifa University AI Bootcamp. Analyzes suspicious messages and generates structured risk assessments, supporting evidence, recommended actions — plus a roast sentence for the scammer.</p>
-
           <div class="fp-case">
             <div class="fp-block">
               <span class="fp-label">Problem</span>
@@ -217,50 +216,76 @@
             </div>
             <div class="fp-block">
               <span class="fp-label">Key Learning</span>
-              <p>Structuring LLM output into reliable, actionable formats requires careful schema design — prompting alone isn't enough.</p>
+              <p>Structuring LLM output into reliable formats requires careful schema design — prompting alone isn't enough.</p>
             </div>
           </div>
-
           <div class="fp-stack">
             <span>Python</span><span>LLMs</span><span>Prompt Engineering</span><span>AI Evaluation</span>
           </div>
         </div>
         <div class="fp-right">
-          <div class="fp-visual">
-            <div class="terminal">
-              <div class="terminal-bar">
-                <span class="t-dot red"></span>
-                <span class="t-dot yellow"></span>
-                <span class="t-dot green"></span>
-                <span class="t-title">TrustLens — Analysis</span>
-              </div>
-              <div class="terminal-body" id="terminal-body">
-                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd" id="t-cmd"></span><span class="t-cursor">|</span></div>
-                <div class="t-output" id="t-output"></div>
-              </div>
+          <div class="demo-video-wrap">
+            <div class="demo-browser-bar">
+              <span class="t-dot red"></span>
+              <span class="t-dot yellow"></span>
+              <span class="t-dot green"></span>
+              <span class="demo-browser-title">TrustLens — Live Demo</span>
             </div>
+            <video class="demo-video" controls preload="metadata" poster="">
+              <source src="trustlens-demo.mp4" type="video/mp4">
+            </video>
           </div>
         </div>
       </div>
 
-      <!-- Project grid -->
+      <!-- ── PROJECT 02: Lumi — live iframe + video ── -->
+      <div class="featured-project featured-project-alt reveal-up">
+        <div class="fp-right">
+          <div class="demo-tabs-wrap">
+            <div class="demo-tab-bar">
+              <button class="demo-tab active" data-tab="live">🟢 Live Demo</button>
+              <button class="demo-tab" data-tab="video">🎬 Video</button>
+            </div>
+            <div class="demo-tab-content" id="lumi-live">
+              <iframe src="lumi-demo.html" class="demo-iframe" title="Lumi Live Demo" loading="lazy"></iframe>
+            </div>
+            <div class="demo-tab-content hidden" id="lumi-video">
+              <video class="demo-video" controls preload="metadata">
+                <source src="lumi-demo.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="fp-left">
+          <div class="fp-number">02</div>
+          <div class="fp-tags">
+            <span class="ftag">AI · Wellness</span>
+            <span class="ftag">Hackathon</span>
+            <span class="ftag new-tag">🟢 Live Demo</span>
+          </div>
+          <h3 class="fp-title">Lumi</h3>
+          <p class="fp-sub">AI Wellness Companion</p>
+          <p class="fp-desc">Built at the Computer Science Girlies Hackathon. An AI companion focused on practical everyday wellness support — check-ins, habit nudges, and burnout prevention — not conversation for conversation's sake.</p>
+          <div class="fp-case">
+            <div class="fp-block">
+              <span class="fp-label">Problem</span>
+              <p>Students and workers face burnout but most AI companions rely too heavily on open-ended chat.</p>
+            </div>
+            <div class="fp-block">
+              <span class="fp-label">Key Learning</span>
+              <p>The best AI intervention is sometimes a well-timed nudge, not a full conversation.</p>
+            </div>
+          </div>
+          <div class="fp-stack">
+            <span>Python</span><span>Generative AI</span><span>UX Design</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project grid — remaining cards -->
       <div class="projects-grid">
 
         <article class="proj-card reveal-up" data-delay="0">
-          <div class="proj-num">02</div>
-          <div class="proj-tags"><span class="ftag">AI · Wellness</span><span class="ftag">Hackathon</span></div>
-          <h3>Lumi</h3>
-          <p class="proj-sub">AI Wellness Companion</p>
-          <p class="proj-desc">Built at the Computer Science Girlies Hackathon. An AI companion focused on practical everyday wellness support — not conversation for conversation's sake.</p>
-          <div class="proj-learn">
-            <span class="learn-label">💡 Key learning</span>
-            <p>The best AI intervention is sometimes a well-timed nudge, not a conversation.</p>
-          </div>
-          <div class="proj-stack"><span>Python</span><span>Generative AI</span><span>UX</span></div>
-          <div class="proj-arrow">→</div>
-        </article>
-
-        <article class="proj-card reveal-up" data-delay="100">
           <div class="proj-num">03</div>
           <div class="proj-tags"><span class="ftag">AI · Research</span><span class="ftag in-dev">In Dev</span></div>
           <h3>Research Autospy</h3>

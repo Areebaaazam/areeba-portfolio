@@ -1006,3 +1006,72 @@ body:has(a:hover) .cursor-follower { width: 56px; height: 56px; opacity: .5; }
   .hero-right { display: none; }
   .container { padding: 0 20px; }
 }
+
+/* ── Demo Previews ──────────────────────────────────────── */
+.featured-project-alt {
+  flex-direction: row-reverse;
+}
+.featured-project-alt .fp-left { order: 2; }
+.featured-project-alt .fp-right { order: 1; }
+
+.demo-video-wrap,
+.demo-tabs-wrap {
+  background: #0a0a0d;
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,.6);
+}
+
+.demo-browser-bar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.demo-browser-title {
+  flex: 1; text-align: center;
+  font-size: .75rem; color: var(--text3);
+  margin-left: -44px;
+}
+
+.demo-video {
+  width: 100%;
+  display: block;
+  max-height: 380px;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Tabbed demo for Lumi */
+.demo-tab-bar {
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; gap: 8px;
+}
+.demo-tab {
+  background: none; border: none;
+  font-family: var(--font);
+  font-size: .8125rem; font-weight: 600;
+  color: var(--text3);
+  padding: 6px 14px; border-radius: 6px;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.demo-tab.active,
+.demo-tab:hover {
+  background: var(--surface);
+  color: var(--accent2);
+}
+.demo-tab-content { display: block; }
+.demo-tab-content.hidden { display: none; }
+
+.demo-iframe {
+  width: 100%;
+  height: 380px;
+  border: none;
+  display: block;
+  background: #fff;
+  transform-origin: top left;
+}
