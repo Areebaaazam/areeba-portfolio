@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Areeba Azam — AI & CS Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── NAV ────────────────────────────────────────────────── -->
+  <nav class="nav" id="main-nav">
+    <a href="#home" class="nav-logo">Areeba Azam</a>
+    <ul class="nav-links">
+      <li><a href="#work"          class="nav-link">Work</a></li>
+      <li><a href="#research"      class="nav-link">Research</a></li>
+      <li><a href="#achievements"  class="nav-link">Achievements</a></li>
+      <li><a href="#info"          class="nav-link">Info</a></li>
+      <li><a href="#contact"       class="nav-link cta-link">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- mobile menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#work"         class="mobile-link">Work</a>
+    <a href="#research"     class="mobile-link">Research</a>
+    <a href="#achievements" class="mobile-link">Achievements</a>
+    <a href="#info"         class="mobile-link">Info</a>
+    <a href="#contact"      class="mobile-link">Contact</a>
+  </div>
+
+  <!-- ── HERO ───────────────────────────────────────────────── -->
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="hero-eyebrow">AI &amp; Computer Science · Abu Dhabi, UAE</p>
+        <h1 class="hero-title">
+          I build systems<br/>
+          that <em>think, fail,</em><br/>
+          <em>and recover.</em>
+        </h1>
+        <p class="hero-sub">
+          Researcher exploring LLM reasoning &amp; reliability.
+          Hackathon builder. Currently Grade 12 at The Progress Junior College.
+        </p>
+        <div class="hero-cta">
+          <a href="#work"    class="btn btn-primary">See my work</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero-cards">
+        <div class="hero-badge new">
+          <span class="badge-emoji">🏫</span>
+          <div>
+            <strong>42 Abu Dhabi</strong>
+            <span>Selected — Piscine Week</span>
+          </div>
+        </div>
+        <div class="hero-badge new">
+          <span class="badge-emoji">🎓</span>
+          <div>
+            <strong>Stanford Code in Place</strong>
+            <span>Probability in AI · Toronto, Canada</span>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <span class="badge-emoji">🔬</span>
+          <div>
+            <strong>Algoverse AI Research</strong>
+            <span>Scholarship Recipient</span>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <span class="badge-emoji">🌟</span>
+          <div>
+            <strong>NextGen STEM</strong>
+            <span>Scholarship Recipient</span>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <span class="badge-emoji">📄</span>
+          <div>
+            <strong>Publication Forthcoming</strong>
+            <span>LLMs for Multimedia Generation: A Survey</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── WORK / PROJECTS ────────────────────────────────────── -->
+  <section class="section" id="work">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Technical Projects</h2>
+        <p class="section-sub">Each project started with a real problem. Here's what I built, why, and what I learned.</p>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- TrustLens -->
+        <article class="project-card featured" data-index="01">
+          <div class="project-top">
+            <div class="project-tags">
+              <span class="tag">AI · NLP</span>
+              <span class="tag">Safety</span>
+            </div>
+            <span class="project-context">Khalifa University AI Bootcamp</span>
+          </div>
+          <h3 class="project-title">TrustLens</h3>
+          <p class="project-subtitle">AI-Powered Scam Message Analyzer</p>
+          <div class="case-study">
+            <div class="cs-block">
+              <span class="cs-label">Problem</span>
+              <p>Scam messages are getting harder to detect. Victims often don't know what red flags to look for or what to do next.</p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">What I built</span>
+              <p>An AI tool that analyzes suspicious messages, generates structured risk assessments, surfaces supporting evidence, recommends actions — and adds a roast sentence for the scammer.</p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">My role</span>
+              <p>Full design and development. Built end-to-end at the Khalifa University AI Bootcamp as the solo builder.</p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">Key learning</span>
+              <p>Structuring LLM output into reliable, actionable formats requires careful schema design — prompting alone isn't enough.</p>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span>Python</span><span>LLMs</span><span>Prompt Engineering</span><span>AI Evaluation</span>
+          </div>
+        </article>
+
+        <!-- Lumi -->
+        <article class="project-card" data-index="02">
+          <div class="project-top">
+            <div class="project-tags">
+              <span class="tag">AI · Wellness</span>
+              <span class="tag">Hackathon</span>
+            </div>
+            <span class="project-context">CS Girlies Hackathon</span>
+          </div>
+          <h3 class="project-title">Lumi</h3>
+          <p class="project-subtitle">AI Wellness Companion</p>
+          <div class="case-study">
+            <div class="cs-block">
+              <span class="cs-label">Problem</span>
+              <p>Students and workers experience burnout, but most AI companions rely too heavily on conversation — which isn't always what someone needs.</p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">What I built</span>
+              <p>An AI wellness companion focused on practical, everyday support — check-ins, habit nudges, resource surfacing — rather than open-ended chat.</p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">Key learning</span>
+              <p>The best AI intervention is sometimes a well-timed nudge, not a conversation. Design around the user's state, not the model's capabilities.</p>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span>Python</span><span>Generative AI</span><span>UX Design</span>
+          </div>
+        </article>
+
+        <!-- Research Autospy -->
+        <article class="project-card" data-index="03">
+          <div class="project-top">
+            <div class="project-tags">
+              <span class="tag">AI · Research Tools</span>
+            </div>
+            <span class="project-context">Independent · In Development</span>
+          </div>
+          <h3 class="project-title">Research Autospy</h3>
+          <p class="project-subtitle">AI-Assisted Research Workbench</p>
+          <div class="case-study">
+            <div class="cs-block">
+              <span class="cs-label">Problem</span>
+              <p>Reading and connecting research papers is slow and manual — especially when identifying gaps across a large literature base.</p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">What I'm building</span>
+              <p>A workbench that analyzes papers, identifies research gaps, and links findings directly to supporting source passages.</p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">Status</span>
+              <p>Actively in development. Designed out of my own frustration while writing my survey paper on LLMs.</p>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span>Python</span><span>RAG</span><span>LLMs</span><span>Research Analysis</span>
+          </div>
+        </article>
+
+        <!-- Crisp Delight -->
+        <article class="project-card" data-index="04">
+          <div class="project-top">
+            <div class="project-tags">
+              <span class="tag">Social Entrepreneurship</span>
+            </div>
+            <span class="project-context">Start-up Pitch · Sep–Dec 2024</span>
+          </div>
+          <h3 class="project-title">Crisp Delight</h3>
+          <p class="project-subtitle">Dehydrated Vegetable Start-up</p>
+          <div class="case-study">
+            <div class="cs-block">
+              <span class="cs-label">Problem</span>
+              <p>Food scarcity and vegetable waste — especially in regions where fresh produce has a short shelf life.</p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">What I did</span>
+              <p>Founded and pitched a dehydrated vegetable solution addressing food scarcity with long shelf-life nutrition.</p>
+            </div>
+            <div class="cs-block">
+              <span class="cs-label">Outcome</span>
+              <p>🥉 Won 3rd place for best start-up pitch.</p>
+            </div>
+          </div>
+          <div class="project-stack">
+            <span>Business Model</span><span>Pitching</span><span>Social Impact</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESEARCH ────────────────────────────────────────────── -->
+  <section class="section section-alt" id="research">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Research</h2>
+        <p class="section-sub">I work on problems at the intersection of LLM reasoning, reliability, and multimodal AI.</p>
+      </div>
+
+      <div class="research-grid">
+
+        <div class="research-card featured-research">
+          <div class="research-meta">
+            <span class="r-status pub">📄 Forthcoming Publication</span>
+            <span class="r-collab">Prof. Daud Ali · Rabdan Academy · 2026–Present</span>
+          </div>
+          <h3>Large Language Models for Multimedia Data Generation: A Survey</h3>
+          <p>A comprehensive survey co-authored under Professor Daud Ali at Rabdan Academy. Covers LLM-diffusion integration strategies, model architectures, evaluation metrics, and open research directions.</p>
+          <ul class="r-bullets">
+            <li>Compared model architectures and integration strategies across a large body of LLM + diffusion literature</li>
+            <li>Analyzed evaluation metrics — strengths, limitations, and benchmarks reported across studies</li>
+            <li>Identified research gaps and future directions in multimodal generation</li>
+          </ul>
+          <p class="r-note">To be submitted for publication.</p>
+        </div>
+
+        <div class="research-card">
+          <div class="research-meta">
+            <span class="r-status active">🔬 Active</span>
+            <span class="r-collab">ProjectCommons.ai · Sep 2025–Present</span>
+          </div>
+          <h3>LLM Failure Detection &amp; Real-Time Reasoning Correction</h3>
+          <p>Contributing to research on how language models can identify and recover from reasoning failures in real time.</p>
+          <ul class="r-bullets">
+            <li>Adaptive error detection in LLM-based systems</li>
+            <li>Plan repair and real-time reasoning correction</li>
+            <li>AI reliability and failure mode analysis</li>
+          </ul>
+        </div>
+
+        <div class="research-card">
+          <div class="research-meta">
+            <span class="r-status active">🧠 Active</span>
+            <span class="r-collab">Young WoMED Research Association · Apr 2026–Present</span>
+          </div>
+          <h3>Neuroscience Curriculum Development</h3>
+          <p>Managing the neuro curriculum — translating complex neuroscience concepts into structured, accessible educational content for young women in medicine.</p>
+          <ul class="r-bullets">
+            <li>Coordinating module development and review</li>
+            <li>Bridging neuroscience and accessible pedagogy</li>
+          </ul>
+        </div>
+
+        <div class="research-card">
+          <div class="research-meta">
+            <span class="r-status active">💙 Active</span>
+            <span class="r-collab">Calm Minds Initiative · Sep 2025–Present</span>
+          </div>
+          <h3>Head of Resources &amp; Research Lead</h3>
+          <p>Leading research and resources at a youth-led mental wellbeing organisation supporting teens through accessible resources and open conversations.</p>
+          <ul class="r-bullets">
+            <li>Coordinating upcoming research projects</li>
+            <li>Supporting development of research papers and educational resources</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ACHIEVEMENTS ───────────────────────────────────────── -->
+  <section class="section" id="achievements">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Achievements &amp; Recognition</h2>
+        <p class="section-sub">A mix of academic, technical, and athletic wins.</p>
+      </div>
+      <div class="ach-grid">
+
+        <div class="ach-card spotlight">
+          <div class="ach-icon">🏫</div>
+          <div class="ach-body">
+            <h4>42 Abu Dhabi — Selected for Piscine Week</h4>
+            <p>Selected to participate in the intensive Piscine coding programme at 42 Abu Dhabi — one of the most rigorous peer-to-peer coding evaluations globally.</p>
+          </div>
+        </div>
+
+        <div class="ach-card spotlight">
+          <div class="ach-icon">🎓</div>
+          <div class="ach-body">
+            <h4>Stanford Code in Place — Probability in AI</h4>
+            <p>Completed the Probability in AI track through Stanford University's Code in Place programme, based in Toronto, Canada.</p>
+          </div>
+        </div>
+
+        <div class="ach-card spotlight">
+          <div class="ach-icon">🔬</div>
+          <div class="ach-body">
+            <h4>Algoverse AI Research — Scholarship Recipient</h4>
+            <p>Awarded a competitive scholarship to participate in an AI research programme.</p>
+          </div>
+        </div>
+
+        <div class="ach-card spotlight">
+          <div class="ach-icon">🌟</div>
+          <div class="ach-body">
+            <h4>NextGen STEM Conference — Scholarship Recipient</h4>
+            <p>Awarded a scholarship to attend the prestigious NextGen STEM Conference.</p>
+          </div>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-icon">🤖</div>
+          <div class="ach-body">
+            <h4>Khalifa University AI Bootcamp</h4>
+            <p>Selected participant. Built TrustLens — an AI-powered scam message analysis tool.</p>
+          </div>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-icon">💻</div>
+          <div class="ach-body">
+            <h4>Girls Who Code — Multiple Pathways</h4>
+            <p>Completed multiple programming and technical learning pathways, earning certificates across tracks.</p>
+          </div>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-icon">🏆</div>
+          <div class="ach-body">
+            <h4>Start-up Pitch — 3rd Place</h4>
+            <p>Won 3rd place for best start-up pitch with Crisp Delight, a dehydrated vegetable solution addressing food scarcity.</p>
+          </div>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-icon">🏸</div>
+          <div class="ach-body">
+            <h4>Two Consecutive Badminton Championship Titles</h4>
+            <p>Vice leader of the sports club. Also co-captain of the cricket team.</p>
+          </div>
+        </div>
+
+        <div class="ach-card">
+          <div class="ach-icon">👩‍🏫</div>
+          <div class="ach-body">
+            <h4>Junior School Leader</h4>
+            <p>Tutoring lower-grade students across all subjects and designing individualised lesson plans.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INFO ───────────────────────────────────────────────── -->
+  <section class="section section-alt" id="info">
+    <div class="container info-layout">
+      <div class="info-main">
+        <h2 class="section-title">Who I am</h2>
+
+        <p class="info-lead">
+          I'm Areeba — a Grade 12 student based in Abu Dhabi, UAE, focused on AI and computer science.
+          I want to understand how intelligent systems think, where they fall short, and whether they
+          can recover from their own mistakes.
+        </p>
+        <p>
+          Most of my work lives at the intersection of <strong>LLM reasoning, multimodal AI, and AI reliability</strong>.
+          I research it, write about it, and build systems that actually have to work in practice — not just in demos.
+        </p>
+        <p>
+          Outside AI, I manage the neuroscience curriculum at Young WoMED Research Association, lead resources at
+          Calm Minds Initiative (a youth mental health org), and I'm developing as a software developer at Clannect.
+        </p>
+        <p>
+          I was selected for the <strong>Piscine at 42 Abu Dhabi</strong> — an intensive, peer-to-peer coding evaluation
+          I'm genuinely excited (and nervous) about. I also completed <strong>Stanford Code in Place — Probability in AI</strong>
+          (Toronto, Canada), which gave me a more rigorous grounding in the probabilistic thinking that underlies most
+          of what I work on.
+        </p>
+        <p>
+          I speak English and Urdu fluently, Arabic conversationally, and Telugu at a basic level.
+          I move between research, engineering, and education — and I think that breadth is a feature, not a bug.
+        </p>
+
+        <div class="skills-section">
+          <h3>Skills</h3>
+          <div class="skills-cols">
+            <div class="skill-group">
+              <h4>Programming</h4>
+              <div class="skill-tags"><span>Python</span><span>Java</span><span>HTML</span></div>
+            </div>
+            <div class="skill-group">
+              <h4>AI &amp; Research</h4>
+              <div class="skill-tags">
+                <span>LLMs &amp; Generative AI</span><span>AI Agents</span>
+                <span>AI Reasoning</span><span>AI Evaluation</span>
+                <span>Experimental Design</span><span>Research Analysis</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <h4>Tools</h4>
+              <div class="skill-tags"><span>Git &amp; GitHub</span><span>Data Analysis</span><span>Excel</span></div>
+            </div>
+            <div class="skill-group">
+              <h4>Collaboration</h4>
+              <div class="skill-tags">
+                <span>Academic Writing</span><span>Curriculum Design</span>
+                <span>Team Leadership</span><span>Mentorship</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="languages-section">
+          <h3>Languages</h3>
+          <div class="lang-list">
+            <div class="lang-item"><span class="lang-name">English</span><span class="lang-level fluent">Fluent</span></div>
+            <div class="lang-item"><span class="lang-name">Urdu</span><span class="lang-level fluent">Fluent</span></div>
+            <div class="lang-item"><span class="lang-name">Arabic</span><span class="lang-level conv">Conversational</span></div>
+            <div class="lang-item"><span class="lang-name">Telugu</span><span class="lang-level basic">Basic</span></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="info-side">
+        <div class="side-card">
+          <h4>Currently</h4>
+          <ul>
+            <li>📚 Grade 12 — The Progress Junior College</li>
+            <li>🔬 Researcher, Rabdan Academy (Prof. Daud Ali)</li>
+            <li>🧠 Neuro Curriculum Manager, Young WoMED</li>
+            <li>💙 Head of Resources, Calm Minds Initiative</li>
+            <li>💻 Developer, Clannect</li>
+            <li>🤝 Research Contributor, ProjectCommons.ai</li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <h4>Certifications</h4>
+          <ul>
+            <li>Stanford Code in Place — Probability in AI</li>
+            <li>AI — STEMPowerHer</li>
+            <li>Introduction to Python — Simplilearn</li>
+            <li>Data Science for Good — GWC</li>
+            <li>Intro to Cybersecurity — Simplilearn</li>
+            <li>What is Software Development? — Simplilearn</li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <h4>Education</h4>
+          <ul>
+            <li>The Progress Junior College · Grade 12 · 2025–2026</li>
+            <li>Sri Abhida Junior College · Grade 11 · 2024–2025</li>
+            <li>The Progress High School · 2023–2024</li>
+          </ul>
+        </div>
+
+        <div class="side-card">
+          <h4>References</h4>
+          <ul>
+            <li>Prof. Daud Ali — Research Supervisor, Rabdan Academy</li>
+            <li>Mr. Ramy Kachwaa — MBZUAI Masters Graduate</li>
+            <li>Afeefa Azam — Research Assistant, Khalifa University</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────────────────────── -->
+  <section class="section" id="contact">
+    <div class="container contact-inner">
+      <div class="contact-text">
+        <h2 class="section-title">Let's talk</h2>
+        <p class="info-lead">
+          Research collaboration, hackathon teams, a good conversation about AI reliability —
+          I'm up for it. Reach out.
+        </p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:areeba.aazam27@gmail.com" class="contact-item">
+          <span class="c-icon">✉</span>
+          <div>
+            <strong>Email</strong>
+            <span>areeba.aazam27@gmail.com</span>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/areeba-azam-aa76ab358" target="_blank" rel="noopener" class="contact-item">
+          <span class="c-icon">in</span>
+          <div>
+            <strong>LinkedIn</strong>
+            <span>areeba-azam-aa76ab358</span>
+          </div>
+        </a>
+        <a href="https://github.com/Areebaaazam" target="_blank" rel="noopener" class="contact-item">
+          <span class="c-icon">&#128025;</span>
+          <div>
+            <strong>GitHub</strong>
+            <span>Areebaaazam</span>
+          </div>
+        </a>
+        <a href="tel:+971542588599" class="contact-item">
+          <span class="c-icon">📞</span>
+          <div>
+            <strong>Phone</strong>
+            <span>+971 542 588 599</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <p>© 2026 Areeba Azam · Abu Dhabi, UAE</p>
+    <p class="footer-sub">Built with curiosity, HTML, and a little obsession with making things that work.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
