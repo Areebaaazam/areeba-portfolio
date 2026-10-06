@@ -1,5 +1,7 @@
 # Areeba Azam — Portfolio
 
+🌐 **Live site: https://areebaaazam.github.io/areeba-portfolio**
+
 Personal portfolio website for Areeba Azam, AI & Computer Science researcher based in Abu Dhabi, UAE.
 
 ## Stack
