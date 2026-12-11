@@ -5,10 +5,25 @@
 <meta name="description" content="Areeba Azam’s portfolio of AI research, developer tools and experiments.">
 <meta name="theme-color" content="#0d0c15"><title>Areeba Azam • AI Portfolio</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><script defer src="sculpture.js"></script><script defer src="site.js"></script>
+<style>
+.credentials{padding-block:0 clamp(64px,9vw,126px);scroll-margin-top:92px}
+.credentials .intro{max-width:58ch}
+.credential-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,34px);margin-top:31px}
+.credential-group{min-width:0;border:1px solid var(--rule);border-radius:6px;padding:clamp(16px,2.8vw,36px);background:linear-gradient(155deg,#251a34 0%,#171221 60%)}
+.credential-group h3{font-size:clamp(1.5rem,2.7vw,2.4rem);letter-spacing:-.055em;line-height:1.08;margin:9px 0 22px}
+.credential-group .eyebrow{color:var(--accent);margin:0}
+.credential-group ul{list-style:none;margin:0;padding:0}
+.credential-group li{padding:13px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.credential-group li:last-child{padding-bottom:0}
+.credential-group li strong{display:block;font-size:1.04rem}
+.credential-group li span{display:block;color:var(--soft);font-size:.92rem;line-height:1.48;margin-top:3px}
+@media(max-width:710px){.credential-ledger{grid-template-columns:1fr}}
+@media(max-width:790px){.bar nav .nav-credentials{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to work</a>
-<header class="bar"><a href="#top" class="brand" aria-label="Areeba Azam home"><img src="mark.svg" alt="" width="30" height="30"><span>Areeba Azam</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a></nav><a class="edge" href="#contact">Contact</a></header>
+<header class="bar"><a href="#top" class="brand" aria-label="Areeba Azam home"><img src="mark.svg" alt="" width="30" height="30"><span>Areeba Azam</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#research">Research</a><a href="#about">About</a><a class="nav-credentials" href="#credentials">Credentials</a></nav><a class="edge" href="#contact">Contact</a></header>
 <main>
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="floor" aria-hidden="true"></div><div class="hero-grid" aria-hidden="true"></div><div class="reticle" aria-hidden="true"><span>✦</span><span>+</span><span>+</span><span>✦</span></div><p class="hero-kicker mono"><span class="asterisk">✦</span> &nbsp; AI RESEARCH &amp; DEVELOPMENT</p>
@@ -61,7 +76,30 @@
 </section>
 <section id="about" class="wrap about">
   <div class="section-line mono"><span>✦ &nbsp; ABOUT</span><span>ABU DHABI, UAE</span></div>
-  <h2>About<span>.</span></h2><div class="about-grid"><p class="big">I’m Areeba, an AI researcher and developer based in Abu Dhabi.</p><div><p>I like making tools that show their work: where a claim came from, why a message looks suspicious, or what an assistant plans to do before it acts.</p><p>My interests include language-model reliability, multimodal generation, and how AI systems recover when something goes wrong.</p></div></div>
+  <h2>About<span>.</span></h2><div class="about-grid"><p class="big">I’m Areeba, an AI researcher and developer based in Abu Dhabi.</p><div><p>I like making tools that show their work: where a claim came from, why a message looks suspicious, or what an assistant plans to do before it acts.</p><p>My interests include language-model reliability, multimodal generation, and how AI systems recover when something goes wrong.</p><p><a class="index-jump" href="#credentials">View credentials and hackathons</a></p></div></div>
+</section>
+<section id="credentials" class="credentials wrap" aria-labelledby="credentials-title">
+  <div class="section-line mono"><span>✦ &nbsp; CREDENTIALS</span><span>COURSES &amp; HACKATHONS</span></div>
+  <h2 id="credentials-title">Credentials<span>.</span></h2>
+  <p class="intro">Courses, program invitations, and hackathon participation. Certificates are marked separately.</p>
+  <div class="credential-ledger">
+    <div class="credential-group"><p class="eyebrow mono">01 / LEARNING</p><h3>Courses &amp; programs</h3>
+      <ul>
+        <li><strong>STEMPower Her</strong><span>Artificial Intelligence program.</span></li>
+        <li><strong>Stanford University</strong><span>Invited to join Probability for AI as a student. Invitation only.</span></li>
+        <li><strong>Girls Who Code</strong><span>Data Science for Good.</span></li>
+        <li><strong>Simplilearn</strong><span>Introduction to Python and Introduction to Cyber Security.</span></li>
+      </ul>
+    </div>
+    <div class="credential-group"><p class="eyebrow mono">02 / BUILDING</p><h3>Bootcamps &amp; hackathons</h3>
+      <ul>
+        <li><strong>Khalifa University Enterprises Company (KUEC)</strong><span>Hackathon participant.</span></li>
+        <li><strong>Khalifa University AI Bootcamp</strong><span>Selected participant. Project: TrustLens.</span></li>
+        <li><strong>Computer Science Girlies Hackathon</strong><span>Participation certificate. Team project: Lumi.</span></li>
+        <li><strong>ForgeHacks</strong><span>Participation certificate.</span></li>
+      </ul>
+    </div>
+  </div>
 </section>
 <section id="contact" class="contact wrap"><div class="contact-orbit" aria-hidden="true">✦</div><div class="section-line mono"><span>✦ &nbsp; CONTACT</span><span>ABU DHABI, UAE</span></div><h2>Let’s talk<span>.</span></h2><p>Interested in AI research, prototyping, or making AI outputs easier to verify?</p><div class="links"><a class="solid" href="mailto:areeba.aazam27@gmail.com">Email me</a><a class="outline" href="https://github.com/Areebaaazam">GitHub</a><a class="outline" href="https://www.linkedin.com/in/areeba-azam-aa76ab358">LinkedIn</a></div></section>
 </main>
