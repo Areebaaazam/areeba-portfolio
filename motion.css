@@ -81,3 +81,21 @@ html.motion-paused{scroll-behavior:auto}
   .hero::before { background: radial-gradient(ellipse at 50% 52%, #8253c17a, transparent 65%),linear-gradient(140deg,#130e20,#1e1029 55%,#08060c); }
   .hero .fallback { left: 50%; top: 53%; width: min(55vw, 300px); }
 }
+
+/* Inline portfolio styles moved here unchanged for strict CSP. */
+.credentials{padding-block:0 clamp(64px,9vw,126px);scroll-margin-top:92px}
+.credentials .intro{max-width:58ch}
+.credential-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,34px);margin-top:31px}
+.credential-group{min-width:0;border:1px solid var(--rule);border-radius:6px;padding:clamp(16px,2.8vw,36px);background:linear-gradient(155deg,#251a34 0%,#171221 60%)}
+.credential-group h3{font-size:clamp(1.5rem,2.7vw,2.4rem);letter-spacing:-.055em;line-height:1.08;margin:9px 0 22px}
+.credential-group .eyebrow{color:var(--accent);margin:0}
+.credential-group ul{list-style:none;margin:0;padding:0}
+.credential-group li{padding:13px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.credential-group li:last-child{padding-bottom:0}
+.credential-group li strong{display:block;font-size:1.04rem}
+.credential-group li span{display:block;color:var(--soft);font-size:.92rem;line-height:1.48;margin-top:3px}
+@media(max-width:710px){.credential-ledger{grid-template-columns:1fr}}
+@media(max-width:790px){.bar nav .nav-credentials{display:none}}
+.build-card.claimframe{--tint:#cbb0ff}
+.build-card.guardsite{--tint:#f6ca87}
+.build-card.pausepoint{--tint:#88d9fc}
